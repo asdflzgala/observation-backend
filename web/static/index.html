@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Observation Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Observation Dashboard</h1>
+  </header>
+
+  <main>
+    <section id="overview" class="card">
+      <h2>Tổng quan hệ thống</h2>
+      <div class="metrics-grid">
+        <div class="metric"><span>Thiết bị tổng:</span> <strong id="metric-device-total">-</strong></div>
+        <div class="metric"><span>Online:</span> <strong id="metric-device-online">-</strong></div>
+        <div class="metric"><span>Offline:</span> <strong id="metric-device-offline">-</strong></div>
+        <div class="metric"><span>Bản ghi dự báo (24h):</span> <strong id="metric-param-count">-</strong></div>
+        <div class="metric"><span>Mưa > 0.7 (24h):</span> <strong id="metric-rain-high">-</strong></div>
+        <div class="metric"><span>Nhiệt độ cực đoan > 0.7 (24h):</span> <strong id="metric-extreme-high">-</strong></div>
+      </div>
+    </section>
+
+    <section id="latest-forecast" class="card">
+      <h2>Dự báo mới nhất</h2>
+      <div id="latest-forecast-content">Đang tải...</div>
+    </section>
+
+    <section id="devices" class="card">
+      <h2>Danh sách thiết bị</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Loại</th>
+            <th>TopicSub</th>
+            <th>TopicPub</th>
+          </tr>
+        </thead>
+        <tbody id="devices-table-body">
+        </tbody>
+      </table>
+    </section>
+
+    <section id="device-logs" class="card">
+      <h2>Log thiết bị đã chọn</h2>
+      <p id="device-logs-title" class="muted">Chọn một thiết bị ở bảng trên để xem log gần đây.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Thời gian</th>
+            <th>Payload</th>
+          </tr>
+        </thead>
+        <tbody id="device-logs-body"></tbody>
+      </table>
+
+      <div class="chart-block" style="margin-top: 12px;">
+        <h3>Nhiệt độ theo thời gian (device)</h3>
+        <canvas id="chart-device-temp" height="100"></canvas>
+      </div>
+    </section>
+
+    <section id="timeseries" class="card">
+      <h2>Biểu đồ thời gian (24h gần nhất)</h2>
+      <div class="chart-row">
+        <div class="chart-block">
+          <h3>Rain probability</h3>
+          <canvas id="chart-rain" height="120"></canvas>
+        </div>
+        <div class="chart-block">
+          <h3>Nhiệt độ (°C)</h3>
+          <canvas id="chart-temp" height="120"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="alerts" class="card">
+      <h2>Cảnh báo gần đây (24h)</h2>
+      <ul id="alerts-list" class="alerts-list">
+        <li class="muted">Đang tải...</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>Observation Backend Dashboard</small>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package handler.proto;
+
+option go_package = "observation-be/handler/proto;proto";
+
+// Feature vector
+message FeatureVector {
+  repeated double values = 1;
+}
+
+message PredictRequest {
+  repeated FeatureVector inputs = 1;
+  string model_version = 2;
+}
+
+message PredictResponse {
+  repeated double predictions = 1;
+}
+
+service MLService {
+  rpc Predict(PredictRequest) returns (PredictResponse);
+}
